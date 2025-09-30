@@ -1,0 +1,14 @@
+#ignorando arquivos binários compilados
+*.class
+
+# Diretórios de saída
+/bin/
+/out/
+/target/
+
+# Arquivos temporários
+*.log
+*.DS_Store
+*.swp
+.idea/
+.vscode/
