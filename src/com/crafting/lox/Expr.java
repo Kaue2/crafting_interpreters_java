@@ -3,6 +3,7 @@ package com.crafting.lox;
 import java.util.List;
 
 abstract class Expr {
+
   abstract <R> R accept(Visitor<R> visitor);
 
   interface Visitor<R> {
@@ -19,18 +20,14 @@ abstract class Expr {
       this.right = right;
     }
 
-    @Override
-    // we receive the call and get a visitor
-    // this visitor knows how to do the job
-    // so we call the visitor to do what it must
-    <R> R accept(Visitor<R> visitor) {
-      // calling the visitor method for this instance of expr.Binary
-      return visitor.visitBinaryExpr(this); 
-    }
-
     final Expr Left;
     final Token operator;
     final Expr right;
+
+    @Override
+    <R> R accept(Visitor<R> visitor) {
+      return visitor.visitBinaryExpr(this);
+    }
   }
 
   static class Grouping extends Expr {
@@ -38,12 +35,12 @@ abstract class Expr {
       this.expression = expression;
     }
 
+    final Expr expression;
+
     @Override
     <R> R accept(Visitor<R> visitor) {
       return visitor.visitGroupingExpr(this);
     }
-
-    final Expr expression;
   }
 
   static class Literal extends Expr {
@@ -51,12 +48,12 @@ abstract class Expr {
       this.value = value;
     }
 
+    final Object value;
+
     @Override
     <R> R accept(Visitor<R> visitor) {
       return visitor.visitLiteralExpr(this);
     }
-
-    final Object value;
   }
 
   static class Unary extends Expr {
@@ -65,14 +62,13 @@ abstract class Expr {
       this.right = right;
     }
 
+    final Token operator;
+    final Expr right;
+
     @Override
     <R> R accept(Visitor<R> visitor) {
       return visitor.visitUnaryExpr(this);
     }
-
-    final Token operator;
-    final Expr right;
   }
 
-  
 }

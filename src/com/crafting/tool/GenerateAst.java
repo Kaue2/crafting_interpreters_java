@@ -43,6 +43,12 @@ public class GenerateAst {
 
     writer.println("    }");
 
+    // Fields.
+    writer.println();
+    for (String field : fields) {
+      writer.println("    final " + field + ";");
+    }
+
     // Visitor pattern
     writer.println();
     writer.println("    @Override");
@@ -50,13 +56,6 @@ public class GenerateAst {
     writer.println("      return visitor.visit" +
         className + baseName + "(this);");
     writer.println("    }");
-
-
-    // Fields.
-    writer.println();
-    for (String field : fields) {
-      writer.println("    final " + field + ";");
-    }
 
     writer.println("  }");
   }
@@ -88,17 +87,20 @@ public class GenerateAst {
     writer.println();
     writer.println("abstract class " + baseName + " {"); // abstract class
 
+    writer.println();
+    writer.println("  abstract <R> R accept(Visitor<R> visitor);");
+    writer.println();
+
     defineVisitor(writer, baseName, types);
+    writer.println();
 
      // The AST classes.
     for (String type : types) {
       String className = type.split(":")[0].trim();
       String fields = type.split(":")[1].trim(); 
       defineType(writer, baseName, className, fields);
+      writer.println();
     }
-
-    writer.println();
-    writer.println("  abstract <R> R accept(Visitor<R> visitor);");
 
     writer.println("}");
     writer.close();
