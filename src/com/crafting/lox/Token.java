@@ -1,10 +1,10 @@
 package com.crafting.lox;
-
+// Exemple with "oioi";
 public class Token {
-  final TokenType type;
-  final String lexeme;
-  final Object literal; // literal value of the token
-  final int line;
+  final TokenType type; // STRING
+  final String lexeme; // "oioi"
+  final Object literal; // oioi
+  final int line; // 1
 
   public Token(TokenType type, String lexeme, Object literal, int line) {
     this.type = type;
